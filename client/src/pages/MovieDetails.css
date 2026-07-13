@@ -1,0 +1,35 @@
+.movie-details {
+  min-height: 100vh;
+  padding: 40px;
+  background: #0f172a;
+  color: white;
+}
+
+.movie-details img {
+  width: 300px;
+  border-radius: 15px;
+}
+
+.movie-details h1 {
+  font-size: 32px;
+  margin: 20px 0;
+}
+
+.movie-details p {
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.back-btn {
+  padding: 10px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.back-btn:hover {
+  background: #1d4ed8;
+}

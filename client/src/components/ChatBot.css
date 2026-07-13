@@ -1,0 +1,117 @@
+/* ==========================================
+   MOVIE AI FLOATING BUTTON
+========================================== */
+
+.chatbot-button{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:30px;
+
+    width:78px;
+
+    height:78px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#e50914,#ff3b30);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    z-index:99999;
+
+    box-shadow:
+        0 15px 35px rgba(229,9,20,.45);
+
+    transition:all .3s ease;
+
+}
+
+.chatbot-button:hover{
+
+    transform:scale(1.1);
+
+    box-shadow:
+        0 20px 45px rgba(229,9,20,.6);
+
+}
+
+.chatbot-button:active{
+
+    transform:scale(.95);
+
+}
+
+.chatbot-button svg{
+
+    width:36px;
+
+    height:36px;
+
+}
+
+/* ==========================================
+   CHAT WINDOW POSITION
+========================================== */
+
+.chatbot-window{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:125px;
+
+    z-index:99998;
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:768px){
+
+.chatbot-button{
+
+    width:68px;
+
+    height:68px;
+
+    right:20px;
+
+    bottom:20px;
+
+}
+
+.chatbot-button svg{
+
+    width:30px;
+
+    height:30px;
+
+}
+
+.chatbot-window{
+
+    right:15px;
+
+    left:15px;
+
+    bottom:100px;
+
+}
+
+}

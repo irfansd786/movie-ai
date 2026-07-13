@@ -1,0 +1,275 @@
+/* ==========================================
+   MOVIE AI - MESSAGES
+========================================== */
+
+.chat-messages{
+    flex:1;
+
+    overflow-y:auto;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:18px;
+
+    padding:22px;
+
+    background:#18181b;
+
+    scroll-behavior:smooth;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.chat-messages::-webkit-scrollbar{
+    width:6px;
+}
+
+.chat-messages::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb{
+    background:#3f3f46;
+    border-radius:20px;
+}
+
+/* ==========================================
+   MESSAGE
+========================================== */
+
+.message{
+    display:flex;
+    align-items:flex-end;
+    gap:12px;
+
+    animation:messageIn .25s ease;
+}
+
+.message.user{
+    flex-direction:row-reverse;
+}
+
+/* ==========================================
+   AVATAR
+========================================== */
+
+.avatar{
+
+    width:38px;
+    height:38px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    flex-shrink:0;
+
+    color:white;
+}
+
+.message.assistant .avatar{
+
+    background:#27272a;
+
+    border:1px solid #3f3f46;
+}
+
+.message.user .avatar{
+
+    background:#2563eb;
+}
+
+/* ==========================================
+   CHAT BUBBLE
+========================================== */
+
+.bubble{
+
+    max-width:78%;
+
+    padding:14px 18px;
+
+    border-radius:18px;
+
+    font-size:15px;
+
+    line-height:1.6;
+
+    word-break:break-word;
+
+    white-space:pre-wrap;
+
+    transition:.2s;
+}
+
+/* ==========================================
+   AI MESSAGE
+========================================== */
+
+.message.assistant .bubble{
+
+    background:#27272a;
+
+    color:#ffffff;
+
+    border:1px solid #3f3f46;
+
+    border-radius:18px 18px 18px 6px;
+}
+
+/* ==========================================
+   USER MESSAGE
+========================================== */
+
+.message.user .bubble{
+
+    background:#2563eb;
+
+    color:white;
+
+    border-radius:18px 18px 6px 18px;
+}
+
+/* ==========================================
+   HOVER
+========================================== */
+
+.bubble:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+/* ==========================================
+   TYPING
+========================================== */
+
+.typing{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#d4d4d8;
+}
+
+/* ==========================================
+   MARKDOWN
+========================================== */
+
+.bubble p{
+    margin:0;
+}
+
+.bubble strong{
+    font-weight:600;
+}
+
+.bubble ul,
+.bubble ol{
+    margin-top:8px;
+    padding-left:20px;
+}
+
+.bubble li{
+    margin:4px 0;
+}
+
+.bubble code{
+
+    background:#111827;
+
+    color:#60a5fa;
+
+    padding:2px 6px;
+
+    border-radius:6px;
+}
+
+.bubble pre{
+
+    margin-top:10px;
+
+    padding:14px;
+
+    background:#111827;
+
+    color:white;
+
+    border-radius:10px;
+
+    overflow-x:auto;
+}
+
+/* ==========================================
+   LINKS
+========================================== */
+
+.bubble a{
+
+    color:#60a5fa;
+
+    text-decoration:none;
+}
+
+.bubble a:hover{
+
+    text-decoration:underline;
+}
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes messageIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(12px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:768px){
+
+.chat-messages{
+
+padding:16px;
+
+}
+
+.bubble{
+
+max-width:90%;
+
+font-size:14px;
+
+}
+
+.avatar{
+
+width:34px;
+height:34px;
+
+}
+
+}

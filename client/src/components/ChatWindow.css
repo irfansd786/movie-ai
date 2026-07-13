@@ -1,0 +1,668 @@
+/* ==========================================
+   MOVIE AI - CHAT WINDOW
+========================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+*{
+    box-sizing:border-box;
+}
+
+.chat-window{
+
+    width:430px;
+    height:700px;
+
+    display:flex;
+    flex-direction:column;
+
+    background:#111111;
+
+    border:1px solid #2b2b2b;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    font-family:"Inter",sans-serif;
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,.55);
+
+    animation:windowOpen .25s ease;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.chat-header{
+
+    height:74px;
+
+    flex-shrink:0;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 22px;
+
+    background:#181818;
+
+    border-bottom:1px solid #2d2d2d;
+}
+
+/* ==========================================
+   HEADER LEFT
+========================================== */
+
+.chat-header-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+}
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.chat-logo{
+
+    width:48px;
+    height:48px;
+
+    border-radius:14px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#e50914;
+
+    color:white;
+
+    flex-shrink:0;
+
+    box-shadow:
+    0 8px 18px rgba(229,9,20,.35);
+}
+
+/* ==========================================
+   TITLE
+========================================== */
+
+.chat-header-left h3{
+
+    color:white;
+
+    font-size:19px;
+
+    font-weight:700;
+
+    margin:0;
+}
+
+.chat-header-left span{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    margin-top:4px;
+
+    color:#9ca3af;
+
+    font-size:13px;
+}
+
+.chat-header-left span::before{
+
+    content:"";
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    display:inline-block;
+}
+
+/* ==========================================
+   CLOSE BUTTON
+========================================== */
+
+.close-btn{
+
+    width:42px;
+    height:42px;
+
+    border:none;
+
+    background:transparent;
+
+    color:#a1a1aa;
+
+    cursor:pointer;
+
+    border-radius:12px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:.25s;
+}
+
+.close-btn:hover{
+
+    background:#2d2d2d;
+
+    color:white;
+}
+
+/* ==========================================
+   CHAT BODY
+========================================== */
+
+.chat-messages{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    background:#111111;
+
+    padding:22px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    scroll-behavior:smooth;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.chat-messages::-webkit-scrollbar{
+
+    width:6px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb{
+
+    background:#404040;
+
+    border-radius:20px;
+}
+
+.chat-messages::-webkit-scrollbar-track{
+
+    background:transparent;
+}
+
+/* ==========================================
+   MESSAGE
+========================================== */
+
+.message{
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:flex-end;
+}
+
+.message.user{
+
+    flex-direction:row-reverse;
+}
+
+/* ==========================================
+   AVATAR
+========================================== */
+
+.avatar{
+
+    width:38px;
+    height:38px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-shrink:0;
+
+    color:white;
+}
+
+.message.assistant .avatar{
+
+    background:#2d2d2d;
+}
+
+.message.user .avatar{
+
+    background:#2563eb;
+}
+
+/* ==========================================
+   BUBBLES
+========================================== */
+
+.bubble{
+
+    max-width:78%;
+
+    padding:15px 18px;
+
+    font-size:15px;
+
+    line-height:1.7;
+
+    white-space:pre-wrap;
+
+    word-break:break-word;
+
+    transition:.2s;
+
+    border-radius:18px;
+}
+
+.message.assistant .bubble{
+
+    background:#1e1e1e;
+
+    color:#f5f5f5;
+
+    border:1px solid #303030;
+
+    border-bottom-left-radius:8px;
+}
+
+.message.user .bubble{
+
+    background:#2563eb;
+
+    color:white;
+
+    border-bottom-right-radius:8px;
+}
+
+.bubble:hover{
+
+    transform:translateY(-2px);
+}
+/* ==========================================
+   INPUT SECTION
+========================================== */
+
+.chat-input{
+
+    flex-shrink:0;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    gap:14px;
+
+    padding:18px;
+
+    background:#181818;
+
+    border-top:1px solid #2d2d2d;
+
+}
+
+/* ==========================================
+   TEXTAREA
+========================================== */
+
+.chat-input textarea{
+
+    flex:1;
+
+    resize:none;
+
+    outline:none;
+
+    border:none;
+
+    min-height:54px;
+
+    max-height:140px;
+
+    padding:15px 18px;
+
+    border-radius:16px;
+
+    background:#262626;
+
+    color:#ffffff;
+
+    font-size:15px;
+
+    font-family:"Inter",sans-serif;
+
+    line-height:1.5;
+
+    transition:.25s;
+
+}
+
+.chat-input textarea::placeholder{
+
+    color:#8b8b8b;
+
+}
+
+.chat-input textarea:focus{
+
+    background:#303030;
+
+    box-shadow:0 0 0 2px rgba(229,9,20,.25);
+
+}
+
+/* ==========================================
+   SEND BUTTON
+========================================== */
+
+.chat-input button{
+
+    width:54px;
+
+    height:54px;
+
+    border:none;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    background:#e50914;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    transition:.25s;
+
+}
+
+.chat-input button:hover{
+
+    background:#ff1f2d;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(229,9,20,.35);
+
+}
+
+.chat-input button:active{
+
+    transform:scale(.96);
+
+}
+
+.chat-input button:disabled{
+
+    opacity:.5;
+
+    cursor:not-allowed;
+
+}
+
+/* ==========================================
+   TYPING MESSAGE
+========================================== */
+
+.typing{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:#d4d4d8;
+
+    font-style:italic;
+
+}
+
+/* ==========================================
+   LINKS
+========================================== */
+
+.bubble a{
+
+    color:#60a5fa;
+
+    text-decoration:none;
+
+}
+
+.bubble a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* ==========================================
+   CODE BLOCK
+========================================== */
+
+.bubble code{
+
+    background:#0f172a;
+
+    color:#f8fafc;
+
+    padding:3px 7px;
+
+    border-radius:6px;
+
+    font-size:13px;
+
+}
+
+.bubble pre{
+
+    margin-top:10px;
+
+    background:#0f172a;
+
+    color:#f8fafc;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    overflow-x:auto;
+
+}
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes windowOpen{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px) scale(.96);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes messageFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(12px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.message{
+
+    animation:messageFade .25s ease;
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:768px){
+
+.chat-window{
+
+    width:calc(100vw - 20px);
+
+    height:78vh;
+
+    border-radius:18px;
+
+}
+
+.chat-header{
+
+    padding:0 16px;
+
+}
+
+.chat-header-left h3{
+
+    font-size:17px;
+
+}
+
+.chat-header-left span{
+
+    font-size:12px;
+
+}
+
+.chat-input{
+
+    padding:14px;
+
+}
+
+.chat-input textarea{
+
+    min-height:48px;
+
+    font-size:14px;
+
+}
+
+.chat-input button{
+
+    width:48px;
+
+    height:48px;
+
+}
+
+.bubble{
+
+    max-width:90%;
+
+    font-size:14px;
+
+}
+
+.avatar{
+
+    width:34px;
+
+    height:34px;
+
+}
+
+}
+
+/* ==========================================
+   FINAL POLISH
+========================================== */
+
+.chat-window{
+
+    backdrop-filter:blur(14px);
+
+}
+
+.bubble{
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+
+}
+
+.bubble:hover{
+
+    box-shadow:0 8px 20px rgba(0,0,0,.22);
+
+}
+
+::selection{
+
+    background:#e50914;
+
+    color:white;
+
+}
